@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanaweya Amma Percentage &amp; Egyptian University GPA Calculator</title>
+  <meta name="description" content="Calculate your exact Thanaweya Amma percentage (out of 320 or 410) or compute your Egyptian University 4.0 credit-hour GPA instantly.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">Nile<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA</a></li>
+        <li><a href="electricity-calc.html">Electricity Bill</a></li>
+        <li><a href="study-planner.html">Study Planner</a></li>
+        <li><a href="games-hub.html">Games Hub</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </main>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Thanaweya &amp; University GPA Calculator</div>
+    <section class="page-header">
+      <h1>Thanaweya Amma Percentage &amp; University GPA Calculator</h1>
+      <p>Switch between the High School (Thanaweya Amma) percentage converter and the Credit-Hour University 4.0 GPA calculator.</p>
+    </section>
+
+    <!-- Top Banner Ad Slot -->
+    <div class="ad-slot">
+      <span>Responsive Top Banner Ad Space</span>
+    </div>
+
+    <div class="two-col-layout">
+      <div>
+        <!-- TOOL 1: Thanaweya Amma Percentage -->
+        <section class="tool-box">
+          <h2 style="margin-bottom: 1rem;">1. Thanaweya Amma Percentage Calculator</h2>
+          <div class="form-group">
+            <label for="thanSystem">Select Curriculum Total Marks:</label>
+            <select id="thanSystem" class="form-control">
+              <option value="320">New System (Total: 320 Marks)</option>
+              <option value="410">Legacy System (Total: 410 Marks)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="thanScore">Your Obtained Total Score:</label>
+            <input type="number" id="thanScore" class="form-control" placeholder="e.g. 294.5" step="0.5" min="0" max="410">
+          </div>
+          <button type="button" class="btn" onclick="calcThanaweya()">Calculate Percentage</button>
+
+          <div id="thanResult" class="result-panel" style="display:none;"></div>
+        </section>
+
+        <!-- Mid-Content Ad Slot -->
+        <div class="ad-slot">
+          <span>Responsive In-Article Ad Space</span>
+        </div>
+
+        <!-- TOOL 2: Egyptian University 4.0 GPA -->
+        <section class="tool-box">
+          <h2 style="margin-bottom: 1rem;">2. Egyptian University Credit-Hour GPA Calculator (4.0 Scale)</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.92rem;">Add your semester courses, credit hours, and letter grades to compute your Semester GPA.</p>
+          <div id="courseList"></div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+            <button type="button" class="btn btn-sm" style="background:#475569;" onclick="addCourseRow()">+ Add Course</button>
+            <button type="button" class="btn btn-sm" onclick="calcUniGPA()">Calculate Semester GPA</button>
+          </div>
+          <div id="gpaResult" class="result-panel" style="display:none;"></div>
+        </section>
+      </div>
+
+      <!-- Sidebar with Ad & Quick Reference -->
+      <aside>
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3>Standard Egyptian 4.0 Scale</h3>
+          <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted);">
+            <li><strong>A+ / A (90%+):</strong> 4.00</li>
+            <li><strong>A- (85% – 89%):</strong> 3.70</li>
+            <li><strong>B+ (80% – 84%):</strong> 3.30</li>
+            <li><strong>B (75% – 79%):</strong> 3.00</li>
+            <li><strong>B- (70% – 74%):</strong> 2.70</li>
+            <li><strong>C+ (65% – 69%):</strong> 2.30</li>
+            <li><strong>C (60% – 64%):</strong> 2.00</li>
+            <li><strong>D (50% – 59%):</strong> 1.00</li>
+            <li><strong>F (&lt;50%):</strong> 0.00</li>
+          </ul>
+        </div>
+        <div class="ad-slot">
+          <span>Sidebar 300x250 Ad Space</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SEO Article & FAQ (350+ words) -->
+    <article class="content-article">
+      <h2>How Thanaweya Amma Percentages and University GPAs Are Calculated</h2>
+      <p>In Egypt, academic progression transitions from a raw-score percentage system in high school (Thanaweya Amma) to a weighted credit-hour Grade Point Average (GPA) system in both public credit-hour programs and private/national universities. Understanding how both scales work helps students plan target grades for university coordination (Tanseeq) and scholarship eligibility.</p>
+
+      <h3>Understanding the 320-Mark vs. 410-Mark Thanaweya Amma Totals</h3>
+      <p>Following the restructuring of the Egyptian secondary curriculum by the Ministry of Education, core graded subjects in the updated system sum up to <strong>320 total marks</strong> instead of the older 410-mark structure. Your percentage is calculated by dividing your obtained total marks by the maximum curriculum score (320 or 410) and multiplying by 100. Even half a mark (0.5) shifts your final percentage by roughly 0.156% in the 320-mark system, which can be decisive during Phase 1 and Phase 2 university admissions.</p>
+
+      <h3>How Weighted Credit-Hour GPA Works in Egyptian Universities</h3>
+      <p>Unlike high school where every subject carries a fixed raw score, university courses carry different credit weights—typically 2, 3, or 4 credit hours depending on lecture and lab requirements. To compute your semester GPA, each course's grade point value (on a 4.0 scale) is multiplied by its credit hours to produce "quality points." Dividing total quality points by total attempted credit hours yields your exact GPA.</p>
+
+      <h3>Frequently Asked Questions</h3>
+      <ul>
+        <li><strong>How do I calculate my Cumulative GPA (CGPA)?</strong> Multiply your previous CGPA by your previously completed credit hours, add the quality points from your current semester, and divide by the combined total credit hours.</li>
+        <li><strong>What GPA is required to avoid academic probation in Egypt?</strong> Most Egyptian credit-hour faculties require students to maintain a minimum cumulative GPA of 2.00 (equivalent to a C average) to remain in good academic standing.</li>
+        <li><strong>Does this calculator work for IGCSE or American Diploma equivalency?</strong> Yes, once you obtain your official equivalency score out of 410 from the Ministry of Education, enter it in the Legacy System option above to check your Tanseeq percentage.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NileHub</h4>
+        <p style="font-size: 0.9rem;">Fast, accurate online calculators for students and households, plus verified codes and guides for gamers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Utility Calculators</h4>
+        <ul>
+          <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA Calculator</a></li>
+          <li><a href="electricity-calc.html">Electricity Bill Estimator</a></li>
+          <li><a href="study-planner.html">Exam Study Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gaming Hub</h4>
+        <ul>
+          <li><a href="games-hub.html">All Games Directory</a></li>
+          <li><a href="game-template.html">Blox Fruits Codes &amp; Tricks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 NileHub Tools &amp; Gaming. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function calcThanaweya() {
+      const maxTotal = parseFloat(document.getElementById("thanSystem").value);
+      const score = parseFloat(document.getElementById("thanScore").value);
+      const resBox = document.getElementById("thanResult");
+
+      if (isNaN(score) || score < 0 || score > maxTotal) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `<strong style="color:var(--danger);">Please enter a valid score between 0 and ${maxTotal}.</strong>`;
+        return;
+      }
+
+      const pct = ((score / maxTotal) * 100).toFixed(2);
+      const lostMarks = (maxTotal - score).toFixed(1);
+      resBox.style.display = "block";
+      resBox.innerHTML = `
+        <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary);">Final Percentage: ${pct}%</div>
+        <p style="margin-top:0.35rem; margin-bottom:0;">Obtained <strong>${score}</strong> out of <strong>${maxTotal}</strong> (Marks deducted: ${lostMarks}).</p>
+      `;
+    }
+
+    function addCourseRow(defaultName = "", defaultCredits = 3, defaultGrade = "4.0") {
+      const container = document.getElementById("courseList");
+      const row = document.createElement("div");
+      row.className = "course-row";
+      row.style.cssText = "display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; margin-bottom: 0.6rem; align-items:center;";
+      row.innerHTML = `
+        <input type="text" class="form-control" placeholder="Course Name (e.g. Math 1)" value="${defaultName}">
+        <input type="number" class="form-control course-credits" min="1" max="6" value="${defaultCredits}" title="Credit Hours">
+        <select class="form-control course-grade" title="Grade">
+          <option value="4.0" ${defaultGrade==="4.0"?"selected":""}>A / A+ (4.0)</option>
+          <option value="3.7">A- (3.7)</option>
+          <option value="3.3">B+ (3.3)</option>
+          <option value="3.0" ${defaultGrade==="3.0"?"selected":""}>B (3.0)</option>
+          <option value="2.7">B- (2.7)</option>
+          <option value="2.3">C+ (2.3)</option>
+          <option value="2.0">C (2.0)</option>
+          <option value="1.7">C- (1.7)</option>
+          <option value="1.0">D (1.0)</option>
+          <option value="0.0">F (0.0)</option>
+        </select>
+        <button type="button" class="btn btn-sm" style="background:var(--danger);" onclick="this.parentElement.remove()" title="Remove">&times;</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function calcUniGPA() {
+      const credits = document.querySelectorAll(".course-credits");
+      const grades = document.querySelectorAll(".course-grade");
+      let totalCredits = 0;
+      let totalPoints = 0;
+
+      credits.forEach((cInput, i) => {
+        const cr = parseFloat(cInput.value);
+        const gr = parseFloat(grades[i].value);
+        if (!isNaN(cr) && cr > 0) {
+          totalCredits += cr;
+          totalPoints += cr * gr;
+        }
+      });
+
+      const resBox = document.getElementById("gpaResult");
+      if (totalCredits === 0) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `<strong style="color:var(--danger);">Please add at least one course with valid credit hours.</strong>`;
+        return;
+      }
+
+      const gpa = (totalPoints / totalCredits).toFixed(2);
+      resBox.style.display = "block";
+      resBox.innerHTML = `
+        <div style="font-size: 1.25rem; font-weight: 800; color: var(--primary);">Semester GPA: ${gpa} / 4.00</div>
+        <p style="margin-top:0.35rem; margin-bottom:0;">Total Credit Hours: <strong>${totalCredits}</strong> | Quality Points: <strong>${totalPoints.toFixed(2)}</strong></p>
+      `;
+    }
+
+    // Initialize with 4 sample rows
+    addCourseRow("Mathematics I", 3, "4.0");
+    addCourseRow("Physics", 3, "3.0");
+    addCourseRow("Programming Basics", 3, "4.0");
+    addCourseRow("English Composition", 2, "3.0");
+  </script>
+</body>
+</html>

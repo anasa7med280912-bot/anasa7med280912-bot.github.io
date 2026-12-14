@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egypt Electricity Bill Calculator (kWh Tiers &amp; Monthly Consumption Estimator)</title>
+  <meta name="description" content="Calculate your estimated monthly Egyptian residential electricity bill in EGP by entering your kWh meter reading or appliance usage across official consumption tiers.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">Nile<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA</a></li>
+        <li><a href="electricity-calc.html">Electricity Bill</a></li>
+        <li><a href="study-planner.html">Study Planner</a></li>
+        <li><a href="games-hub.html">Games Hub</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Egyptian Electricity Bill Estimator</div>
+    <section class="page-header">
+      <h1>Egyptian Monthly Electricity Consumption &amp; Bill Estimator</h1>
+      <p>Enter your monthly kilowatt-hour (kWh) usage to see your residential consumption bracket, tier breakdown, and estimated EGP bill.</p>
+    </section>
+
+    <!-- Top Banner Ad Slot -->
+    <div class="ad-slot">
+      <span>Responsive Top Banner Ad Space</span>
+    </div>
+
+    <div class="two-col-layout">
+      <div>
+        <section class="tool-box">
+          <h2 style="margin-bottom: 1rem;">Residential kWh Bill Estimator</h2>
+          <div class="form-group">
+            <label for="kwhInput">Monthly Consumption (in kWh):</label>
+            <input type="number" id="kwhInput" class="form-control" placeholder="e.g. 420" min="0" step="1">
+          </div>
+          <div class="form-group">
+            <label for="customerFee">Include Monthly Customer Service &amp; Stamp Fee?</label>
+            <select id="customerFee" class="form-control">
+              <option value="yes">Yes (Standard Residential Service Fee)</option>
+              <option value="no">No (Energy Cost Only)</option>
+            </select>
+          </div>
+          <button type="button" class="btn" onclick="calculateElectricity()">Estimate Monthly Bill</button>
+
+          <div id="elecResult" class="result-panel" style="display:none;"></div>
+        </section>
+
+        <!-- Mid-Content Ad Slot -->
+        <div class="ad-slot">
+          <span>Responsive In-Article Ad Space</span>
+        </div>
+
+        <!-- Quick Appliance Wattage Helper -->
+        <section class="tool-box">
+          <h2 style="margin-bottom: 0.75rem;">Quick Appliance kWh Estimator</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">Not sure how much a single appliance adds to your bill? Calculate its 30-day kWh footprint:</p>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label for="appWatts">Appliance Power (Watts):</label>
+              <input type="number" id="appWatts" class="form-control" value="1500" placeholder="e.g. 1500 for 1.5HP AC">
+            </div>
+            <div class="form-group">
+              <label for="appHours">Hours Used Per Day:</label>
+              <input type="number" id="appHours" class="form-control" value="6" min="0" max="24" step="0.5">
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="calcAppliance()">Calculate 30-Day kWh</button>
+          <div id="appResult" class="result-panel" style="display:none;"></div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3>Residential Tier Structure</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 0.6rem;">Egypt uses a 7-tier progressive system where crossing 650 kWh and 1,000 kWh removes lower-tier subsidies:</p>
+          <ul style="padding-left: 1.15rem; font-size: 0.85rem; color: var(--text-muted);">
+            <li><strong>Tier 1:</strong> 0 – 50 kWh</li>
+            <li><strong>Tier 2:</strong> 51 – 100 kWh</li>
+            <li><strong>Tier 3:</strong> 0 – 200 kWh (if &le; 200)</li>
+            <li><strong>Tier 4:</strong> 201 – 350 kWh</li>
+            <li><strong>Tier 5:</strong> 351 – 650 kWh</li>
+            <li><strong>Tier 6:</strong> 0 – 1,000 kWh (no subsidy)</li>
+            <li><strong>Tier 7:</strong> Over 1,000 kWh (flat top rate)</li>
+          </ul>
+        </div>
+        <div class="ad-slot">
+          <span>Sidebar 300x250 Ad Space</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SEO Guide & FAQ (350+ words) -->
+    <article class="content-article">
+      <h2>How Egyptian Residential Electricity Tiers Work</h2>
+      <p>Residential electricity billing in Egypt is structured around progressive consumption brackets designed to subsidize low-usage households while charging higher rates for heavy consumption. Because the tariff structure includes specific threshold jumps—most notably at <strong>100 kWh</strong>, <strong>200 kWh</strong>, <strong>650 kWh</strong>, and <strong>1,000 kWh</strong>—knowing your mid-month meter reading can help you avoid unexpected jumps in your monthly bill or prepaid card deductions.</p>
+
+      <h3>Why Crossing 650 kWh or 1,000 kWh Causes a Noticeable Bill Jump</h3>
+      <p>Under Egypt's residential tariff rules, households consuming up to 650 kWh per month benefit from tiered pricing across the lower brackets. However, once your monthly consumption reaches <strong>651 kWh</strong>, the entire consumption from 0 to 650 kWh is recalculated at a higher unsubsidized rate rather than retaining the lower initial tiers. Similarly, exceeding <strong>1,000 kWh</strong> places the entire monthly total into the top flat residential bracket without tier discounts.</p>
+
+      <h3>Practical Ways to Lower Your Monthly kWh Usage</h3>
+      <ul>
+        <li><strong>Set Air Conditioners to 24°C–25°C:</strong> Every degree below 24°C increases compressor runtime by roughly 6% to 8%. Using an inverter AC in Eco mode dramatically reduces peak kWh draw.</li>
+        <li><strong>Optimize Electric Water Heaters:</strong> Turn on tank water heaters 30 minutes before use rather than leaving the thermostat cycling 24 hours a day.</li>
+        <li><strong>Monitor Prepaid Meter Alerts:</strong> On smart and prepaid meters, the indicator light flashes faster during high wattage draw, helping you spot energy-hungry appliances immediately.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <ul>
+        <li><strong>When does a prepaid electricity meter reset its tier?</strong> Prepaid meters in Egypt automatically reset back to Tier 1 on the 1st day of every calendar month at 12:00 AM.</li>
+        <li><strong>Is this calculator exact for commercial shops?</strong> No, this estimator uses residential household brackets. Commercial and industrial meters follow separate tariff schedules.</li>
+        <li><strong>Why is there a service fee added to the kWh total?</strong> Monthly bills include a fixed customer service charge based on your consumption bracket plus municipal stamp duties.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NileHub</h4>
+        <p style="font-size: 0.9rem;">Fast, accurate online calculators for students and households, plus verified codes and guides for gamers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Utility Calculators</h4>
+        <ul>
+          <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA Calculator</a></li>
+          <li><a href="electricity-calc.html">Electricity Bill Estimator</a></li>
+          <li><a href="study-planner.html">Exam Study Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gaming Hub</h4>
+        <ul>
+          <li><a href="games-hub.html">All Games Directory</a></li>
+          <li><a href="game-template.html">Blox Fruits Codes &amp; Tricks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 NileHub Tools &amp; Gaming. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function calculateElectricity() {
+      const kwh = parseFloat(document.getElementById("kwhInput").value);
+      const includeFee = document.getElementById("customerFee").value === "yes";
+      const resBox = document.getElementById("elecResult");
+
+      if (isNaN(kwh) || kwh < 0) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `<strong style="color:var(--danger);">Please enter a valid kWh amount (0 or higher).</strong>`;
+        return;
+      }
+
+      let energyCost = 0;
+      let tierLabel = "";
+      let serviceFee = 0;
+
+      // Official Egyptian Residential Tariff Logic (EGP)
+      if (kwh <= 50) {
+        energyCost = kwh * 0.68;
+        tierLabel = "Tier 1 (0 – 50 kWh)";
+        serviceFee = 1;
+      } else if (kwh <= 100) {
+        energyCost = (50 * 0.68) + ((kwh - 50) * 0.78);
+        tierLabel = "Tier 2 (51 – 100 kWh)";
+        serviceFee = 2;
+      } else if (kwh <= 200) {
+        energyCost = kwh * 0.95;
+        tierLabel = "Tier 3 (0 – 200 kWh Bracket)";
+        serviceFee = 6;
+      } else if (kwh <= 350) {
+        energyCost = (200 * 0.95) + ((kwh - 200) * 1.55);
+        tierLabel = "Tier 4 (201 – 350 kWh)";
+        serviceFee = 11;
+      } else if (kwh <= 650) {
+        energyCost = (200 * 0.95) + (150 * 1.55) + ((kwh - 350) * 1.95);
+        tierLabel = "Tier 5 (351 – 650 kWh)";
+        serviceFee = 15;
+      } else if (kwh <= 1000) {
+        // Subsidy drops for 0-650 when exceeding 650 kWh
+        energyCost = kwh * 2.10;
+        tierLabel = "Tier 6 (651 – 1,000 kWh Unsubsidized)";
+        serviceFee = 25;
+      } else {
+        // Flat top rate over 1000 kWh
+        energyCost = kwh * 2.23;
+        tierLabel = "Tier 7 (Over 1,000 kWh Flat Top Tier)";
+        serviceFee = 40;
+      }
+
+      const finalTotal = includeFee ? energyCost + serviceFee : energyCost;
+
+      resBox.style.display = "block";
+      resBox.innerHTML = `
+        <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary);">Estimated Bill: ${finalTotal.toFixed(2)} EGP</div>
+        <p style="margin: 0.4rem 0;"><strong>Bracket:</strong> ${tierLabel}</p>
+        <p style="margin: 0; font-size: 0.9rem;">Energy Cost: ${energyCost.toFixed(2)} EGP ${includeFee ? `| Service Fee: ${serviceFee.toFixed(2)} EGP` : ""}</p>
+      `;
+    }
+
+    function calcAppliance() {
+      const watts = parseFloat(document.getElementById("appWatts").value);
+      const hours = parseFloat(document.getElementById("appHours").value);
+      const resBox = document.getElementById("appResult");
+
+      if (isNaN(watts) || isNaN(hours) || watts <= 0 || hours < 0) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `<strong style="color:var(--danger);">Enter valid wattage and daily hours.</strong>`;
+        return;
+      }
+
+      const monthlyKwh = ((watts * hours) / 1000) * 30;
+      resBox.style.display = "block";
+      resBox.innerHTML = `<strong>Monthly Consumption:</strong> ${monthlyKwh.toFixed(1)} kWh over 30 days.`;
+    }
+  </script>
+</body>
+</html>

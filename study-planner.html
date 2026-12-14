@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Countdown &amp; Daily Revision Schedule Generator – Free Study Planner</title>
+  <meta name="description" content="Generate a custom daily study timetable and exam countdown in seconds. Enter your exam date, subjects, and daily study hours for a balanced revision plan.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">Nile<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA</a></li>
+        <li><a href="electricity-calc.html">Electricity Bill</a></li>
+        <li><a href="study-planner.html">Study Planner</a></li>
+        <li><a href="games-hub.html">Games Hub</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Exam Study Planner</div>
+    <section class="page-header">
+      <h1>Distraction-Free Exam Countdown &amp; Study Schedule Generator</h1>
+      <p>Enter your target exam date, daily available hours, and subjects to build an instant, balanced daily revision plan.</p>
+    </section>
+
+    <!-- Top Banner Ad Slot -->
+    <div class="ad-slot">
+      <span>Responsive Top Banner Ad Space</span>
+    </div>
+
+    <div class="two-col-layout">
+      <div>
+        <section class="tool-box">
+          <h2 style="margin-bottom: 1rem;">Create Your Revision Timetable</h2>
+          <div class="form-group">
+            <label for="examName">Exam or Goal Title:</label>
+            <input type="text" id="examName" class="form-control" value="Final Semester Exams" placeholder="e.g. Thanaweya Amma Finals">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label for="examDate">First Exam Date:</label>
+              <input type="date" id="examDate" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="dailyHours">Daily Study Hours:</label>
+              <input type="number" id="dailyHours" class="form-control" value="6" min="1" max="16" step="0.5">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subjectsInput">Subjects (comma-separated):</label>
+            <input type="text" id="subjectsInput" class="form-control" value="Mathematics, Physics, Chemistry, English, Arabic">
+          </div>
+          <button type="button" class="btn" onclick="generateStudyPlan()">Generate Countdown &amp; Plan</button>
+
+          <div id="plannerOutput" style="margin-top: 1.5rem; display: none;"></div>
+        </section>
+
+        <!-- Mid-Content Ad Slot -->
+        <div class="ad-slot">
+          <span>Responsive In-Article Ad Space</span>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3>50/10 Focus Rule</h3>
+          <p style="font-size: 0.9rem;">Study deeply for <strong>50 minutes</strong> with your phone in another room, then take a <strong>10-minute</strong> screen-free break. Four cycles equal 4 hours of high-retention revision.</p>
+        </div>
+        <div class="ad-slot">
+          <span>Sidebar 300x250 Ad Space</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SEO Article & FAQ (350+ words) -->
+    <article class="content-article">
+      <h2>How to Build an Effective Exam Revision Schedule That Sticks</h2>
+      <p>One of the biggest causes of pre-exam stress is sitting down at your desk without knowing which subject to open first. When students spend 30 minutes deciding what to study, mental energy is wasted before a single page is read. Using an automated daily revision schedule eliminates decision fatigue and distributes your study hours evenly across every subject before exam day arrives.</p>
+
+      <h3>Active Recall vs. Passive Re-Reading</h3>
+      <p>Simply re-reading textbooks or highlighting notes creates an illusion of competence without building long-term memory pathways. Instead, allocate your generated study blocks using two proven cognitive techniques:</p>
+      <ul>
+        <li><strong>Active Recall:</strong> Close your notebook after reviewing a chapter and write down every formula, definition, or concept from memory. Check what you missed and repeat.</li>
+        <li><strong>Past Paper Simulation:</strong> Dedicate at least 40% of your final two weeks before exams to solving timed past exam papers under real exam conditions without notes.</li>
+        <li><strong>Interleaved Subjects:</strong> Rotating between quantitative subjects (like Mathematics or Physics) and reading-heavy subjects (like Languages or Biology) keeps mental fatigue low throughout long study days.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <ul>
+        <li><strong>How many hours a day should I study before major exams?</strong> Quality beats sheer duration. Six focused, distraction-free hours using 50/10 intervals outperforms ten hours of distracted studying with phone notifications enabled.</li>
+        <li><strong>Should I study new material the night before an exam?</strong> Avoid learning brand-new chapters the night before an exam. Use the final 24 hours strictly for reviewing summary sheets, key formulas, and getting 7 to 8 hours of sleep so your brain consolidates memory.</li>
+        <li><strong>Can I print or save my generated schedule?</strong> Yes, you can press <code>Ctrl + P</code> (or <code>Cmd + P</code> on Mac) to print your daily timetable or save it directly as a PDF.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NileHub</h4>
+        <p style="font-size: 0.9rem;">Fast, accurate online calculators for students and households, plus verified codes and guides for gamers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Utility Calculators</h4>
+        <ul>
+          <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA Calculator</a></li>
+          <li><a href="electricity-calc.html">Electricity Bill Estimator</a></li>
+          <li><a href="study-planner.html">Exam Study Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gaming Hub</h4>
+        <ul>
+          <li><a href="games-hub.html">All Games Directory</a></li>
+          <li><a href="game-template.html">Blox Fruits Codes &amp; Tricks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 NileHub Tools &amp; Gaming. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Set default exam date to 21 days from today
+    const defaultTarget = new Date();
+    defaultTarget.setDate(defaultTarget.getDate() + 21);
+    document.getElementById("examDate").value = defaultTarget.toISOString().split("T")[0];
+
+    function generateStudyPlan() {
+      const title = document.getElementById("examName").value.trim() || "Upcoming Exams";
+      const dateStr = document.getElementById("examDate").value;
+      const hours = parseFloat(document.getElementById("dailyHours").value);
+      const subjectsRaw = document.getElementById("subjectsInput").value;
+      const out = document.getElementById("plannerOutput");
+
+      const subjects = subjectsRaw.split(",").map(s => s.trim()).filter(Boolean);
+      if (!dateStr || isNaN(hours) || hours <= 0 || subjects.length === 0) {
+        out.style.display = "block";
+        out.innerHTML = `<div class="result-panel"><strong style="color:var(--danger);">Please enter a valid date, daily hours, and at least one subject.</strong></div>`;
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const examDay = new Date(dateStr);
+      const diffDays = Math.ceil((examDay - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays <= 0) {
+        out.style.display = "block";
+        out.innerHTML = `<div class="result-panel"><strong style="color:var(--danger);">Please choose a future exam date.</strong></div>`;
+        return;
+      }
+
+      const totalHoursAvailable = (diffDays * hours).toFixed(1);
+      const minsPerSubject = Math.round((hours * 60) / subjects.length);
+
+      let scheduleRows = "";
+      subjects.forEach((subj, idx) => {
+        scheduleRows += `
+          <tr>
+            <td><strong>Block ${idx + 1}</strong></td>
+            <td>${subj}</td>
+            <td>${minsPerSubject} mins (${(minsPerSubject / 60).toFixed(1)} hrs)</td>
+            <td>45m Active Recall + 15m Past Questions</td>
+          </tr>
+        `;
+      });
+
+      out.style.display = "block";
+      out.innerHTML = `
+        <div class="result-panel" style="margin-bottom: 1.25rem;">
+          <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary);">${diffDays} Days Left Until ${title}</div>
+          <p style="margin: 0.35rem 0 0;">Total Study Capacity: <strong>${totalHoursAvailable} hours</strong> (${hours} hrs/day across ${subjects.length} subjects).</p>
+        </div>
+        <h3>Recommended Daily Rotation</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Subject</th>
+                <th>Daily Time</th>
+                <th>Focus Method</th>
+              </tr>
+            </thead>
+            <tbody>${scheduleRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

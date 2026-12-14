@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us – NileHub Tools &amp; Gaming</title>
+  <meta name="description" content="Contact the NileHub team to report expired game codes, request new student calculators, or inquire about advertising and editorial feedback.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">Nile<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA</a></li>
+        <li><a href="electricity-calc.html">Electricity Bill</a></li>
+        <li><a href="study-planner.html">Study Planner</a></li>
+        <li><a href="games-hub.html">Games Hub</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Contact Us</div>
+    <section class="page-header">
+      <h1>Contact NileHub</h1>
+      <p>Have a question, tool request, or expired game code report? Send our editorial team a message below.</p>
+    </section>
+
+    <div class="two-col-layout">
+      <section class="tool-box">
+        <h2 style="margin-bottom: 1rem;">Send a Message</h2>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="contactName">Your Name:</label>
+            <input type="text" id="contactName" class="form-control" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Your Email Address:</label>
+            <input type="email" id="contactEmail" class="form-control" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="contactTopic">Topic:</label>
+            <select id="contactTopic" class="form-control">
+              <option value="Game Code Update">Report Expired / New Game Code</option>
+              <option value="Calculator Request">Request a New Calculator or Tool</option>
+              <option value="Bug Report">Report a Bug or Calculation Issue</option>
+              <option value="General Inquiry">General / Advertising Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message:</label>
+            <textarea id="contactMessage" class="form-control" rows="5" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+        <div id="contactStatus" class="result-panel" style="display:none;"></div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Direct Support Channels</h3>
+          <p style="font-size: 0.92rem;">We review incoming messages Monday through Saturday and typically respond within 24–48 hours.</p>
+          <ul style="padding-left: 1.15rem; font-size: 0.9rem; color: var(--text-muted);">
+            <li><strong>Editorial &amp; Game Codes:</strong> codes@nilehub-tools.example</li>
+            <li><strong>General Support:</strong> support@nilehub-tools.example</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <article class="content-article">
+      <h2>How to Report an Expired Code or Suggest a Calculator</h2>
+      <p>Our goal is to keep every calculator formula and gaming code table on NileHub accurate and up to date. When reporting an expired code, please include the exact game name and the code string so our team can verify it immediately. If you are a student or gamer requesting a new calculator—such as a specific university faculty GPA scale, a home solar estimator, or a Roblox simulator damage calculator—include the formula details in your message and we will prioritize building it.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NileHub</h4>
+        <p style="font-size: 0.9rem;">Fast, accurate online calculators for students and households, plus verified codes and guides for gamers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Utility Calculators</h4>
+        <ul>
+          <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA Calculator</a></li>
+          <li><a href="electricity-calc.html">Electricity Bill Estimator</a></li>
+          <li><a href="study-planner.html">Exam Study Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gaming Hub</h4>
+        <ul>
+          <li><a href="games-hub.html">All Games Directory</a></li>
+          <li><a href="game-template.html">Blox Fruits Codes &amp; Tricks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 NileHub Tools &amp; Gaming. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const topic = document.getElementById("contactTopic").value;
+      const statusBox = document.getElementById("contactStatus");
+
+      statusBox.style.display = "block";
+      statusBox.innerHTML = `
+        <strong>Thank you, ${name}!</strong>
+        <p style="margin: 0.35rem 0 0;">Your inquiry regarding <em>${topic}</em> has been logged. Note: On static hosting (GitHub Pages/Netlify), connect this form to Formspree or Netlify Forms (<code>data-netlify="true"</code>) to receive email notifications directly.</p>
+      `;
+      document.getElementById("contactForm").reset();
+    }
+  </script>
+</body>
+</html>

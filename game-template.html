@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blox Fruits Working Codes (2x EXP &amp; Stat Reset), Tricks &amp; Leveling Calculator</title>
+  <meta name="description" content="Get all active Roblox Blox Fruits codes for 2x EXP boosts and free stat resets, plus pro Sea grinding tricks and an interactive leveling time calculator.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">Nile<span>Hub</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA</a></li>
+        <li><a href="electricity-calc.html">Electricity Bill</a></li>
+        <li><a href="study-planner.html">Study Planner</a></li>
+        <li><a href="games-hub.html">Games Hub</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="games-hub.html">Games Hub</a> &rsaquo; <span id="crumbGameName">Blox Fruits</span></div>
+    <section class="page-header">
+      <h1 id="gamePageTitle">Blox Fruits Working Codes &amp; Tricks (Updated December 2026)</h1>
+      <p id="gamePageSubtitle">Copy verified 2x EXP boost codes, stat refund codes, optimal Sea grinding strategies, and estimate your time to max level.</p>
+    </section>
+
+    <!-- AD SLOT 1: Below Page Header (Top Banner) -->
+    <div class="ad-slot">
+      <span>Responsive Top Banner Ad Space</span>
+    </div>
+
+    <div class="two-col-layout">
+      <div>
+        <!-- SECTION 1: Active & Expired Codes Table -->
+        <section class="tool-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <h2>Active &amp; Recently Checked Codes</h2>
+            <span class="badge badge-green">Verified Working</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.35rem;">Click <strong>Copy Code</strong> and paste directly into the in-game Twitter/Gift box. Codes are case-sensitive.</p>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Reward</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="codesTableBody">
+                <!-- Populated automatically from GAME_DATA at the bottom of this file -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Step-by-Step How to Redeem Box -->
+          <div class="redeem-box">
+            <h3 style="margin-bottom: 0.5rem; color: #166534;">How to Redeem Codes in <span class="game-name-inline">Blox Fruits</span></h3>
+            <ol id="redeemStepsList" style="padding-left: 1.35rem; margin-bottom: 0;">
+              <!-- Populated from GAME_DATA -->
+            </ol>
+          </div>
+        </section>
+
+        <!-- AD SLOT 2: Between Active Codes Table and Tricks/Guides (Spaced safely away from Copy buttons) -->
+        <div class="ad-slot">
+          <span>Responsive In-Article Ad Space</span>
+        </div>
+
+        <!-- SECTION 2: Interactive Game Leveling / XP Calculator -->
+        <section class="tool-box">
+          <h2 style="margin-bottom: 0.5rem;">Interactive Leveling &amp; 2x EXP Time Estimator</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">Calculate how many quests and active 2x EXP minutes you need to reach your target level.</p>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label for="currLevel">Current Level:</label>
+              <input type="number" id="currLevel" class="form-control" value="700" min="1" max="2599">
+            </div>
+            <div class="form-group">
+              <label for="targetLevel">Target Level:</label>
+              <input type="number" id="targetLevel" class="form-control" value="1500" min="2" max="2600">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="boostActive">Using 2x EXP Code?</label>
+            <select id="boostActive" class="form-control">
+              <option value="2">Yes – 2x EXP Boost Active</option>
+              <option value="1">No – Standard 1x EXP Rate</option>
+            </select>
+          </div>
+          <button type="button" class="btn" onclick="calcGameLeveling()">Estimate Grinding Time</button>
+          <div id="gameCalcResult" class="result-panel" style="display:none;"></div>
+        </section>
+
+        <!-- SECTION 3: Pro Tricks, Glitches & Leveling Tips -->
+        <article class="content-article" id="tricksArticle">
+          <h2>Pro Tricks, Farming Mechanics &amp; Leveling Tips</h2>
+          <div id="tricksContainer">
+            <!-- Populated from GAME_DATA -->
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <ul>
+            <li><strong>Should I redeem all my 2x EXP codes at once?</strong> No. Boost timers stack consecutively and count down in real time while logged in. Redeem one 20-minute code only when you are standing right next to the quest giver so zero seconds are wasted traveling.</li>
+            <li><strong>How do I reset my stats if I already used all free codes?</strong> Once free stat refund codes are used, you can buy a Stat Refund in the Second Sea (Bridge) or Third Sea (Castle on the Sea) from Plokster for 2,500 Fragments earned from Raids.</li>
+            <li><strong>Which fighting style is best for fast leveling?</strong> Water Kung Fu (upgraded to Sharkman Karate in Second Sea) offers the fastest M1 click speed with zero knockback, keeping grouped NPCs tightly packed for area-of-effect attacks.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Sidebar with Quick Stats & Safe Ad Slot -->
+      <aside>
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3>Quick Game Facts</h3>
+          <ul style="padding-left: 1.15rem; font-size: 0.9rem; color: var(--text-muted);">
+            <li><strong>Platform:</strong> Roblox (PC, Mobile, Console)</li>
+            <li><strong>Max Level Cap:</strong> 2,600</li>
+            <li><strong>Second Sea Req:</strong> Level 700</li>
+            <li><strong>Third Sea Req:</strong> Level 1,500</li>
+            <li><strong>Best Grinding Fruit:</strong> Awakened Buddha</li>
+          </ul>
+        </div>
+        <!-- AD SLOT 3: Sidebar Ad -->
+        <div class="ad-slot">
+          <span>Sidebar 300x250 Ad Space</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NileHub</h4>
+        <p style="font-size: 0.9rem;">Fast, accurate online calculators for students and households, plus verified codes and guides for gamers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Utility Calculators</h4>
+        <ul>
+          <li><a href="thanaweya-gpa.html">Thanaweya &amp; GPA Calculator</a></li>
+          <li><a href="electricity-calc.html">Electricity Bill Estimator</a></li>
+          <li><a href="study-planner.html">Exam Study Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gaming Hub</h4>
+        <ul>
+          <li><a href="games-hub.html">All Games Directory</a></li>
+          <li><a href="game-template.html">Blox Fruits Codes &amp; Tricks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 NileHub Tools &amp; Gaming. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    /* ========================================================================
+       REUSABLE GAME CONFIGURATION DATA
+       Duplicate this file (e.g., pubg-codes.html) and edit ONLY this object!
+       ======================================================================== */
+    const GAME_DATA = {
+      name: "Blox Fruits",
+      pageTitle: "Blox Fruits Working Codes & Tricks (Updated December 2026)",
+      subtitle: "Copy verified 2x EXP boost codes, stat refund codes, optimal Sea grinding strategies, and estimate your time to max level.",
+      codes: [
+        { code: "KITT_RESET", reward: "Free Stat Refund", status: "Active" },
+        { code: "SUB2OFFICIALNOOBIE", reward: "20 Minutes of 2x EXP", status: "Active" },
+        { code: "AXIORE", reward: "20 Minutes of 2x EXP", status: "Active" },
+        { code: "BIGNEWS", reward: "In-Game Title 'BIG NEWS'", status: "Active" },
+        { code: "BLUXXY", reward: "20 Minutes of 2x EXP", status: "Active" },
+        { code: "SUB2GAMERROBOT_RESET1", reward: "Free Stat Refund", status: "Active" },
+        { code: "SUB2GAMERROBOT_EXP1", reward: "30 Minutes of 2x EXP", status: "Active" },
+        { code: "CHANDLER", reward: "0 Beli Joke Reward", status: "Active" },
+        { code: "1BILLION", reward: "2x EXP Boost (Event)", status: "Expired" }
+      ],
+      redeemSteps: [
+        "Launch <strong>Blox Fruits</strong> on Roblox and choose either the Pirates or Marines faction.",
+        "Look at the left side of your screen just above the compass and click the small blue <strong>Gift / Twitter bird icon</strong>.",
+        "Paste any active code from the table above into the <em>Enter Code Here</em> text box.",
+        "Click <strong>Redeem</strong> (or Try) to activate your 2x EXP timer or Stat Reset immediately."
+      ],
+      tricks: [
+        {
+          heading: "1. Elemental (Logia) Reflex Immunity Trick in First Sea",
+          points: [
+            "Equip an Elemental fruit such as Light, Ice, Flame, or Magma during First Sea (Levels 1–700).",
+            "Once your level is slightly higher than the quest NPCs (usually 5 to 15 levels above), non-Haki enemies cannot damage you with basic melee attacks.",
+            "Aggro all 6–8 enemies in a camp by hitting each once, group them tightly in a corner, and clear the entire quest in under 20 seconds."
+          ]
+        },
+        {
+          heading: "2. Optimal Stat Allocation Formula for Fast Grinding",
+          points: [
+            "Avoid splitting your stat points evenly across all five categories—hybrid builds slow down quest clear speed dramatically.",
+            "Put <strong>70% of your points into Melee</strong> (which increases both Energy/Stamina and Fighting Style damage) and <strong>30% into Defense</strong> (for HP) when using Buddha.",
+            "Use one of the Stat Reset codes above once you reach Level 1,500+ if you want to switch to a Blox Fruit or Sword PvP build."
+          ]
+        },
+        {
+          heading: "3. Server Hopping Bosses for Rapid Mastery & Beli",
+          points: [
+            "Defeating high-level bosses like Vice Admiral, Swan, or Smoke Admiral awards massive Mastery XP and Beli compared to regular mob quests.",
+            "After defeating a boss and collecting the quest reward, open the Roblox server list, sort by ascending player count, and join a fresh server where the boss has already spawned."
+          ]
+        }
+      ]
+    };
+
+    // Render GAME_DATA into the DOM on load
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("crumbGameName").textContent = GAME_DATA.name;
+      document.getElementById("gamePageTitle").textContent = GAME_DATA.pageTitle;
+      document.getElementById("gamePageSubtitle").textContent = GAME_DATA.subtitle;
+      document.querySelectorAll(".game-name-inline").forEach(el => el.textContent = GAME_DATA.name);
+
+      // Populate Codes Table
+      const tbody = document.getElementById("codesTableBody");
+      tbody.innerHTML = GAME_DATA.codes.map(item => {
+        const isActive = item.status === "Active";
+        const badgeClass = isActive ? "badge-green" : "badge-red";
+        const actionBtn = isActive
+          ? `<button type="button" class="btn btn-sm" onclick="copyGameCode('${item.code}', this)">Copy Code</button>`
+          : `<span style="color:var(--text-muted); font-size:0.85rem;">Inactive</span>`;
+
+        return `
+          <tr>
+            <td><span class="code-pill">${item.code}</span></td>
+            <td>${item.reward}</td>
+            <td><span class="badge ${badgeClass}" style="margin:0;">${item.status}</span></td>
+            <td>${actionBtn}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Populate Redeem Steps
+      const stepsList = document.getElementById("redeemStepsList");
+      stepsList.innerHTML = GAME_DATA.redeemSteps.map(step => `<li>${step}</li>`).join("");
+
+      // Populate Tricks Sections
+      const tricksContainer = document.getElementById("tricksContainer");
+      tricksContainer.innerHTML = GAME_DATA.tricks.map(sec => `
+        <h3>${sec.heading}</h3>
+        <ul>${sec.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+      `).join("");
+    });
+
+    // Interactive Game Leveling Time Calculator
+    function calcGameLeveling() {
+      const curr = parseInt(document.getElementById("currLevel").value, 10);
+      const target = parseInt(document.getElementById("targetLevel").value, 10);
+      const multiplier = parseInt(document.getElementById("boostActive").value, 10);
+      const resBox = document.getElementById("gameCalcResult");
+
+      if (isNaN(curr) || isNaN(target) || curr < 1 || target <= curr || target > 2600) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `<strong style="color:var(--danger);">Enter a Target Level higher than your Current Level (max 2,600).</strong>`;
+        return;
+      }
+
+      const levelsNeeded = target - curr;
+      // Average ~3 levels per 2 quests with 2x EXP, or ~1.5 levels per 2 quests without boost
+      const questsNeeded = Math.ceil((levelsNeeded / 1.5) / multiplier);
+      const estMinutes = Math.ceil(questsNeeded * 1.4);
+      const codesNeeded = Math.ceil(estMinutes / 20);
+
+      resBox.style.display = "block";
+      resBox.innerHTML = `
+        <div style="font-size: 1.2rem; font-weight: 800; color: var(--primary);">Estimated Grinding Time: ~${estMinutes} Minutes (${(estMinutes / 60).toFixed(1)} hrs)</div>
+        <p style="margin: 0.4rem 0 0;">To climb <strong>${levelsNeeded} levels</strong> (${curr} &rarr; ${target}): approx. <strong>${questsNeeded} quests</strong>${multiplier === 2 ? ` (requires ~${codesNeeded} standard 20-min 2x EXP codes)` : ""}.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
